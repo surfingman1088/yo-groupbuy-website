@@ -218,8 +218,42 @@ html { scroll-padding-top: 84px; }
 .fr-steps h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
 .fr-steps p { margin: 0; font-size: 14px; color: var(--text-secondary); }
 
-/* 名單表單預留區：預設 hidden，之後放入表單時移除 hidden 並補樣式 */
-.fr-lead-slot { margin-top: 20px; }
+/* 洽詢表單區 */
+.fr-lead-slot {
+  margin-top: 24px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  padding: 24px 28px;
+}
+.fr-lead-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.fr-lead-slot h3 { margin: 0 0 6px; font-size: 21px; font-weight: 800; color: #ffffff; }
+.fr-lead-slot p { margin: 0; font-size: 14.5px; opacity: 0.92; max-width: 52ch; }
+.fr-page .cta-band .fr-form-btn { background: #ffffff; color: var(--accent-strong); white-space: nowrap; }
+.fr-page .cta-band .fr-form-btn:hover { background: #f0fdf9; }
+.fr-lead-note { margin-top: 14px !important; font-size: 13px !important; }
+.fr-lead-note a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+.fr-form-embed { display: none; }
+@media (min-width: 961px) {
+  .fr-form-embed:not(:empty) {
+    display: block;
+    margin-top: 20px;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .fr-form-embed iframe { display: block; width: 100%; height: 1100px; border: 0; }
+}
+@media (max-width: 720px) {
+  .fr-lead-slot { padding: 20px 18px; }
+  .fr-lead-head .fr-form-btn { width: 100%; justify-content: center; }
+}
 
 /* 手機底部固定撥號列 */
 .fr-sticky-call { display: none; }

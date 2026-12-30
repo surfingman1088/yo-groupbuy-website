@@ -274,12 +274,21 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
           </div>
         </div>
 
-        <!--
-          名單表單預留區：目前靜態網站沒有後端，先不串接任何第三方表單。
-          之後決定名單收集方式（例如 Google 表單嵌入、LINE 官方帳號）後，
-          把表單或按鈕放進下方 #lead-form-slot 即可。
-        -->
-        <div id="lead-form-slot" class="fr-lead-slot" hidden></div>
+        <!-- 洽詢表單：Google 表單，連結由下方 JS 帶入來源（entry.1419390292） -->
+        <div id="lead-form-slot" class="fr-lead-slot">
+          <div class="fr-lead-head">
+            <div>
+              <h3 id="lead-form-title">填表，專人回覆</h3>
+              <p>不方便講電話也沒關係：打電話、加 LINE，或填寫洽詢表單，選你方便的方式就好。</p>
+            </div>
+            <a class="btn btn-primary btn-lg fr-form-btn" id="fr-form-link"
+               href="https://docs.google.com/forms/d/e/1FAIpQLSefT77Owb-XMcSpOlhSpcgF2l9B8QlwBjKU2sim8C0ccefn1A/viewform?usp=pp_url&amp;entry.1419390292=web"
+               target="_blank" rel="noopener"
+               data-contact="franchise" data-method="form" data-placement="lead_form">📝 填寫洽詢表單</a>
+          </div>
+          <p class="fr-lead-note">表單會在新分頁開啟。送出的資料僅用於回覆加盟與批發合作洽詢，詳見<a href="../privacy.html">隱私權政策</a>。</p>
+          <div class="fr-form-embed" id="fr-form-embed" aria-hidden="false"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -366,9 +375,37 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
         content_category: "recruit",
         placement: link.getAttribute("data-placement") || ""
       };
-      if (link.getAttribute("data-method") === "line") payload.method = "line";
+      var method = link.getAttribute("data-method");
+      if (method === "line" || method === "form") payload.method = method;
       fbq("track", "Contact", withSource(payload));
     });
+
+    // ── 洽詢表單連結：把流量來源帶入 Google 表單的「來源」欄（entry.1419390292）──
+    (function () {
+      var FORM_BASE = "https://docs.google.com/forms/d/e/1FAIpQLSefT77Owb-XMcSpOlhSpcgF2l9B8QlwBjKU2sim8C0ccefn1A/viewform";
+      var src = yoSource.src;
+      if (!src) {
+        try { src = new URLSearchParams(window.location.search).get("src") || ""; } catch (e) { src = ""; }
+      }
+      var value = src ? String(src).slice(0, 100) : "web";
+      if (yoSource.utm_campaign) value += "|" + String(yoSource.utm_campaign).slice(0, 100);
+      var query = "usp=pp_url&entry.1419390292=" + encodeURIComponent(value);
+
+      var link = document.getElementById("fr-form-link");
+      if (link) link.href = FORM_BASE + "?" + query;
+
+      // 桌機才嵌入表單，手機維持一顆按鈕，保持載入輕快
+      var embed = document.getElementById("fr-form-embed");
+      if (embed && window.matchMedia && window.matchMedia("(min-width: 961px)").matches) {
+        var frame = document.createElement("iframe");
+        frame.src = FORM_BASE + "?embedded=true&" + query;
+        frame.title = "YO！團購 加盟與批發合作洽詢表單";
+        frame.loading = "lazy";
+        frame.width = "100%";
+        frame.height = "1100";
+        embed.appendChild(frame);
+      }
+    })();
 
     var topbar = document.getElementById("topbar");
     function onScroll() {
