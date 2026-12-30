@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YO！團購 — 在地社區揪團平台</title>
-<meta name="description" content="YO！團購 — 每週小農直送新鮮蔬果、一件免運，深耕八德、三峽、蘆竹、林口、樹林、藝文等地區的在地社區揪團平台，串連直營與加盟分店。龜山長庚A8店 8/15 盛大開幕。加盟專線 0906-818-826 李小姐。">
+<meta name="description" content="YO！團購 — 每週小農直送新鮮蔬果、一件免運，深耕八德、三峽、蘆竹、林口、樹林、藝文等地區的在地社區揪團平台，串連直營與加盟分店，龜山長庚A8店也已開幕。加盟專線 0906-818-826 李小姐。">
 
 <!--
   META 網域驗證碼實際生效於根網域 surfingman1088.github.io（獨立的
@@ -287,6 +287,94 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
   @media (max-width: 560px) {
     .shell { padding: 0 20px; }
   }
+  /* ── Anchor offset: keep headings clear of the sticky topbar ── */
+  html { scroll-padding-top: 84px; }
+  section[id], main[id] { scroll-margin-top: 84px; }
+
+  /* ── Mobile menu (hamburger + drawer) ─────────────── */
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .nav-toggle-bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text-primary);
+    transition: transform 0.2s var(--ease), opacity 0.2s ease;
+  }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-nav { display: none; }
+  .mobile-nav[hidden] { display: none !important; }
+  body.nav-open { overflow: hidden; }
+
+  /* ── Keyboard focus ───────────────────────────────── */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .cta-band :focus-visible, .cta-band a:focus-visible { outline-color: #ffffff; }
+
+  /* ── Tighter vertical rhythm (layout plan A) ──────── */
+  section { padding: 52px 0; }
+  #branches { padding-top: 28px; padding-bottom: 44px; }
+  .section-head { margin-bottom: 24px; }
+  .hero { padding: 60px 0 52px; }
+  .branch-entry-link { margin: 10px 0 0; font-size: 14px; }
+  .branch-entry-link a { color: var(--accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .nav-toggle { display: inline-flex; }
+    header.topbar { position: sticky; }
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      max-height: calc(100vh - 70px);
+      overflow-y: auto;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 6px 20px 14px;
+    }
+    .mobile-nav a {
+      display: block;
+      padding: 15px 4px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-nav a:last-child { border-bottom: 0; }
+    .mobile-nav a:active { color: var(--accent-strong); }
+    section { padding: 40px 0; }
+    #branches { padding-top: 20px; padding-bottom: 36px; }
+    .section-head { margin-bottom: 18px; }
+    .section-head h2 { font-size: 24px; }
+    .hero { padding: 44px 0 40px; }
+  }
+  @media (max-width: 380px) {
+    .topbar .btn-sm { padding: 7px 11px; }
+  }
 </style>
 <link rel="preload" href="css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="css/style.css"></noscript>
@@ -302,15 +390,30 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
         <span class="en">YO GROUP BUYING</span>
       </div>
     </a>
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="主選單">
       <a href="#about">關於我們</a>
       <a href="#how">揪團模式</a>
       <a href="#news">最新消息</a>
       <a href="#branches">分店據點</a>
       <a href="#join">加盟專線</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="#branches">找我的分店</a>
+    <div class="topbar-actions">
+      <a class="btn btn-primary btn-sm" href="#branches">找我的分店</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="開啟選單">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
+  <nav class="mobile-nav" id="main-nav" aria-label="手機版主選單" hidden>
+    <a href="#branches">分店據點</a>
+    <a href="join/">各門市社團入口</a>
+    <a href="#about">關於我們</a>
+    <a href="#how">揪團模式</a>
+    <a href="#news">最新消息</a>
+    <a href="#join">加盟專線</a>
+  </nav>
 </header>
 
 <main id="top">
@@ -321,6 +424,7 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
         <span class="eyebrow">分店據點</span>
         <h2>找到離你最近的YO！團購分店</h2>
         <p>目前YO！團購於大桃園、新北地區設有直營與加盟分店，持續在地深耕、逐步展店中。</p>
+        <p class="branch-entry-link"><a href="join/">用手機快速選社團？前往各門市社團入口 →</a></p>
       </div>
       <div class="branch-grid stagger">
 
@@ -328,56 +432,48 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
           <div class="row-top"><h4>八德</h4><span class="tag tag-direct">直營</span></div>
           <div class="desc">大桃園地區據點</div>
           <a class="btn btn-primary btn-sm" href="https://www.facebook.com/groups/251375531010969/" target="_top" rel="noopener" data-branch="八德">立即加入社團 →</a>
-          <a class="group-link-text" href="https://www.facebook.com/groups/251375531010969/" target="_top" rel="noopener">https://www.facebook.com/groups/251375531010969/</a>
         </div>
 
         <div class="branch-card reveal" style="--i:1">
           <div class="row-top"><h4>三峽</h4><span class="tag tag-direct">直營</span></div>
           <div class="desc">新北三峽地區據點</div>
           <a class="btn btn-primary btn-sm" href="https://www.facebook.com/groups/215963940726510/" target="_top" rel="noopener" data-branch="三峽">立即加入社團 →</a>
-          <a class="group-link-text" href="https://www.facebook.com/groups/215963940726510/" target="_top" rel="noopener">https://www.facebook.com/groups/215963940726510/</a>
         </div>
 
         <div class="branch-card reveal" style="--i:2">
           <div class="row-top"><h4>藝文</h4><span class="tag tag-direct">直營</span></div>
           <div class="desc">大桃園藝文特區據點</div>
           <a class="btn btn-primary btn-sm" href="https://www.facebook.com/groups/1221211929754593/" target="_top" rel="noopener" data-branch="藝文">立即加入社團 →</a>
-          <a class="group-link-text" href="https://www.facebook.com/groups/1221211929754593/" target="_top" rel="noopener">https://www.facebook.com/groups/1221211929754593/</a>
         </div>
 
         <div class="branch-card reveal" style="--i:3">
           <div class="row-top"><h4>林口</h4><span class="tag tag-direct">直營</span></div>
           <div class="desc">新北林口地區據點</div>
           <a class="btn btn-primary btn-sm" href="https://www.facebook.com/groups/1773577243409825/" target="_top" rel="noopener" data-branch="林口">立即加入社團 →</a>
-          <a class="group-link-text" href="https://www.facebook.com/groups/1773577243409825/" target="_top" rel="noopener">https://www.facebook.com/groups/1773577243409825/</a>
         </div>
 
         <div class="branch-card reveal" style="--i:4">
           <div class="row-top"><h4>菓林</h4><span class="tag tag-franchise">加盟</span></div>
           <div class="desc">在地加盟夥伴分店</div>
           <a class="btn btn-primary btn-sm" href="https://www.facebook.com/groups/9485098341540942/" target="_top" rel="noopener" data-branch="菓林">立即加入社團 →</a>
-          <a class="group-link-text" href="https://www.facebook.com/groups/9485098341540942/" target="_top" rel="noopener">https://www.facebook.com/groups/9485098341540942/</a>
         </div>
 
         <div class="branch-card reveal" style="--i:5">
           <div class="row-top"><h4>蘆竹</h4><span class="tag tag-direct">直營</span></div>
           <div class="desc">大桃園地區據點</div>
           <a class="btn btn-primary btn-sm" href="https://www.facebook.com/groups/251375531010969/" target="_top" rel="noopener" data-branch="蘆竹">立即加入社團 →</a>
-          <a class="group-link-text" href="https://www.facebook.com/groups/251375531010969/" target="_top" rel="noopener">https://www.facebook.com/groups/251375531010969/</a>
         </div>
 
         <div class="branch-card reveal" style="--i:6">
           <div class="row-top"><h4>龜山 長庚A8店</h4><span class="tag tag-franchise">加盟</span></div>
-          <div class="desc"><strong style="color:var(--accent-strong)">8/15 盛大開幕</strong><br>桃園市龜山區文化五路225號</div>
+          <div class="desc">桃園市龜山區文化五路225號</div>
           <a class="btn btn-primary btn-sm" href="https://www.facebook.com/groups/1561057388927848/" target="_top" rel="noopener" data-branch="龜山長庚A8店">立即加入社團 →</a>
-          <a class="group-link-text" href="https://www.facebook.com/groups/1561057388927848/" target="_top" rel="noopener">https://www.facebook.com/groups/1561057388927848/</a>
         </div>
 
         <div class="branch-card reveal" style="--i:7">
           <div class="row-top"><h4>樹林</h4><span class="tag tag-franchise">加盟</span></div>
           <div class="desc">新北樹林地區加盟夥伴</div>
           <a class="btn btn-primary btn-sm" href="https://www.facebook.com/groups/1011020434513565/" target="_top" rel="noopener" data-branch="樹林">立即加入社團 →</a>
-          <a class="group-link-text" href="https://www.facebook.com/groups/1011020434513565/" target="_top" rel="noopener">https://www.facebook.com/groups/1011020434513565/</a>
         </div>
 
       </div>
@@ -403,15 +499,15 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
         </div>
         <div class="hero-stats">
           <div class="hero-stat">
-            <div class="num" data-count="6">0</div>
+            <div class="num" data-count="6">6</div>
             <div class="label">直營分店</div>
           </div>
           <div class="hero-stat">
-            <div class="num" data-count="2">0</div>
+            <div class="num" data-count="2">2</div>
             <div class="label">加盟夥伴</div>
           </div>
           <div class="hero-stat">
-            <div class="num" data-count="100" data-suffix="%">0%</div>
+            <div class="num" data-count="100" data-suffix="%">100%</div>
             <div class="label">在地社群</div>
           </div>
         </div>
@@ -513,17 +609,17 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
       <div class="news-carousel reveal">
         <div class="news-track">
           <article class="news-slide">
-            <img class="news-slide-photo" src="assets/promo-guishan-opening.jpg" width="1200" height="1200" loading="lazy" alt="龜山長庚A8店 8/15開幕">
+            <img class="news-slide-photo" src="assets/promo-guishan-opening.jpg" width="1200" height="1200" loading="lazy" alt="龜山長庚A8店">
             <div class="news-slide-body">
               <div class="news-slide-top">
                 <span class="tag tag-franchise">加盟</span>
                 <span class="trust-badge">K團購連鎖品牌・深耕5年</span>
               </div>
-              <h3>龜山長庚A8店・8/15 盛大開幕</h3>
+              <h3>龜山長庚A8店</h3>
               <p>小農直送・一件免運・可退貨退款，加入社團立領 $50 購物金。</p>
               <div class="news-slide-actions">
                 <a class="btn btn-primary btn-sm" href="https://www.facebook.com/groups/1561057388927848/" target="_top" rel="noopener" data-branch="龜山長庚A8店">立即加入社團 →</a>
-                <a class="btn btn-outline btn-sm" href="guishan.html">查看完整活動</a>
+                <a class="btn btn-outline btn-sm" href="guishan.html">查看龜山分店</a>
               </div>
             </div>
           </article>
@@ -579,6 +675,7 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
         <h5>聯絡我們</h5>
         <p>加盟專線：<a href="tel:0906818826">0906-818-826（李小姐）</a></p>
         <a href="#branches">分店據點與各分店社團</a>
+        <a href="join/">各門市社團入口（手機版）</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -605,6 +702,31 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    // ── 流量來源標記：讀取網址上的 src / utm_source / utm_medium / utm_campaign，
+    //    存進 sessionStorage，站內換頁（首頁 ↔ /join/）後仍保留，
+    //    並在點擊社團按鈕時一起送到 Meta Pixel 事件參數 ──
+    var YO_SRC_KEYS = ["src", "utm_source", "utm_medium", "utm_campaign"];
+    var yoSource = (function () {
+      var data = {};
+      try { data = JSON.parse(sessionStorage.getItem("yo_traffic_source") || "{}") || {}; } catch (e) { data = {}; }
+      var params = new URLSearchParams(window.location.search);
+      var changed = false;
+      YO_SRC_KEYS.forEach(function (key) {
+        var value = params.get(key);
+        if (value) { data[key] = String(value).slice(0, 100); changed = true; }
+      });
+      if (changed) {
+        try { sessionStorage.setItem("yo_traffic_source", JSON.stringify(data)); } catch (e) {}
+      }
+      return data;
+    })();
+    function withSource(payload) {
+      YO_SRC_KEYS.forEach(function (key) {
+        if (yoSource[key]) payload[key] = yoSource[key];
+      });
+      return payload;
+    }
 
     // ── 加入社團按鈕：一律用JS明確觸發window.location.href導頁，
     //    不依賴原生<a>連結點擊本身（某些App內建瀏覽器對原生連結
@@ -648,8 +770,8 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
       //    解析網址參數；這裡只需要額外標記「點的是哪個分店」──
       var branch = link.getAttribute("data-branch");
       if (branch && typeof fbq === "function") {
-        fbq("track", "Lead", { content_name: branch });
-        fbq("trackCustom", "ClickJoinGroup", { branch: branch });
+        fbq("track", "Lead", withSource({ content_name: branch }));
+        fbq("trackCustom", "ClickJoinGroup", withSource({ branch: branch }));
       }
 
       if (skipIntercept) return;
@@ -664,6 +786,40 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
         }, 1500);
       }
     });
+
+
+    // ── 手機版漢堡選單 ──
+    var navToggle = document.querySelector(".nav-toggle");
+    var mobileNav = document.getElementById("main-nav");
+    if (navToggle && mobileNav) {
+      var setMenu = function (open) {
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        navToggle.setAttribute("aria-label", open ? "關閉選單" : "開啟選單");
+        mobileNav.hidden = !open;
+        document.body.classList.toggle("nav-open", open);
+      };
+      navToggle.addEventListener("click", function () {
+        setMenu(navToggle.getAttribute("aria-expanded") !== "true");
+      });
+      mobileNav.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          navToggle.focus();
+        }
+      });
+      document.addEventListener("click", function (event) {
+        if (navToggle.getAttribute("aria-expanded") !== "true") return;
+        if (event.target.closest("#main-nav") || event.target.closest(".nav-toggle")) return;
+        setMenu(false);
+      });
+      var desktopMq = window.matchMedia("(min-width: 901px)");
+      var onDesktop = function (e) { if (e.matches) setMenu(false); };
+      if (desktopMq.addEventListener) desktopMq.addEventListener("change", onDesktop);
+      else if (desktopMq.addListener) desktopMq.addListener(onDesktop);
+    }
 
     var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -693,6 +849,15 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
     var revealTargets = document.querySelectorAll(".reveal:not(.is-visible)");
     var countTargets = document.querySelectorAll(".hero-stat .num[data-count]");
 
+    // 數字預設直接顯示目標值（無 JS 時也正確）；只有能用 IntersectionObserver
+    // 且使用者未要求減少動態時，才先歸零再播放計數動畫
+    var canAnimateCount = "IntersectionObserver" in window && !prefersReducedMotion;
+    if (canAnimateCount) {
+      countTargets.forEach(function (el) {
+        el.textContent = "0" + (el.getAttribute("data-suffix") || "");
+      });
+    }
+
     if ("IntersectionObserver" in window) {
       var revealObserver = new IntersectionObserver(function (entries, observer) {
         entries.forEach(function (entry) {
@@ -712,10 +877,12 @@ src="https://www.facebook.com/tr?id=2139437349966648&ev=PageView&noscript=1"
           }
         });
       }, { threshold: 0.6 });
-      countTargets.forEach(function (el) { countObserver.observe(el); });
+      if (canAnimateCount) {
+        countTargets.forEach(function (el) { countObserver.observe(el); });
+      }
     } else {
       revealTargets.forEach(function (el) { el.classList.add("is-visible"); });
-      countTargets.forEach(function (el) { animateCount(el); });
+      // 無 IntersectionObserver：保留 HTML 內的目標值，不做動畫
     }
   })();
 </script>
